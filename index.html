@@ -37,10 +37,10 @@
 <body>
   <div class="container">
     <h1>Ruhum Privacy Policy</h1>
-    <p class="tagline">AI mood journal and action coach. Last updated November 12, 2026.</p>
+    <p class="tagline">AI mood journal and action coach. Last updated December 1, 2026 (Ruhum 1.1.0).</p>
 
     <div class="highlight">
-      <p><strong>The short version.</strong> Your journal lives on your phone; Ruhum has no servers and no accounts of its own. The AI features are <strong>off until you give explicit, opt-in consent</strong> and confirm you are 18 or older. With consent, your chat messages and summaries of your mood, energy and activities are sent directly to our AI provider, <strong>Anthropic, in the United States</strong>, to write replies and reports. The text of your notes is sent only if you separately allow it. You can withdraw either choice at any time in <strong>Settings → Privacy</strong>, and delete everything from the app.</p>
+      <p><strong>The short version.</strong> Your journal lives on your phone; Ruhum keeps no copy of it and has no accounts of its own. The AI features are <strong>off until you give explicit, opt-in consent</strong> and confirm you are 18 or older. With consent, your chat messages and summaries of your mood, energy and activities are sent directly to our AI provider, <strong>Anthropic, in the United States</strong>, to write replies and reports. The text of your notes is sent only if you separately allow it. If you use the optional <strong>daily panel</strong> (Premium), a short scene of your day, and your own photo only if you choose it, goes through Ruhum's server to <strong>OpenAI, in the United States</strong>, to draw one picture; our server stores nothing. You can withdraw each choice at any time in <strong>Settings → Privacy</strong>, and delete everything from the app.</p>
     </div>
 
     <nav class="toc" aria-label="Contents">
@@ -70,8 +70,10 @@
       <li>AI memory (Premium) and the latest weekly report. Chat conversations are not saved: they are kept only while the app is open</li>
       <li>Your display name, app settings and your privacy choices (including the date you gave or withdrew consent)</li>
       <li>If you sign in with Apple: the identifier, name and email Apple provides, stored on the device only</li>
+      <li>Daily panel (Premium): the pictures drawn for you, your character choice and, only if you chose it, your own photo</li>
+      <li>If you turn on the optional Face ID / passcode lock: only the on/off setting. Face ID is handled by iOS; Ruhum never receives face data from it</li>
     </ul>
-    <p>None of this is uploaded to us; we operate no servers. It may be included in your own iCloud device backup under your Apple settings. Deleting the app, or using <strong>Delete All My Data</strong> or <strong>Delete Account</strong> in Settings, removes it.</p>
+    <p>None of this is uploaded to us or kept by us. Ruhum's only server is used for the daily panel and stores nothing (see section 3). It may be included in your own iCloud device backup under your Apple settings. Deleting the app, or using <strong>Delete All My Data</strong> or <strong>Delete Account</strong> in Settings, removes it.</p>
 
     <h2 id="3">3. AI features and what is sent</h2>
     <p>The AI features are the <strong>AI chat</strong>, the <strong>weekly AI report</strong> (Premium) and <strong>AI memory</strong> (Premium). They only work after you tick the consent boxes on the "Your data, your choice" screen. The short tip shown after each check-in is written on your device and sends nothing.</p>
@@ -82,14 +84,25 @@
       <tr><td>Mood and energy scores, activity tags, check-in dates, profile mode</td><td>Weekly AI report and AI memory refresh</td></tr>
       <tr><td>The text of your check-in notes</td><td>Only if you also ticked "include my notes"</td></tr>
       <tr><td>Your display name</td><td>Premium AI memory only, so the coach can address you</td></tr>
+      <tr><td>Today's mood, energy and activity labels (and note text only if you ticked "include my notes")</td><td>Daily panel (Premium), so the AI can write a short scene of your day without names</td></tr>
     </table>
     <p>These are <strong>health-related data</strong>. Anthropic processes them to generate a response and handles API data under its own terms and <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>; Ruhum receives no copy. We do not sell your data or share it for advertising.</p>
     <p><strong>Never sent:</strong> chat messages and check-in notes that read like thoughts of suicide or self-harm. They are recognised on your device and answered with crisis lines instead (see section 11).</p>
 
+    <h3 id="panel">Daily panel (Premium, optional)</h3>
+    <p>The daily panel draws one cartoon picture of your day. It is off until you tick <strong>"Draw my daily panel"</strong>, a separate consent, and it only runs when you tap to draw. Days with too little detail, and any day with a note that reads like a crisis, are never drawn.</p>
+    <ol>
+      <li>Under your AI consent, the app asks the AI provider above (Anthropic) to turn today's check-ins into a short scene of one or two sentences, with no names of people or places. Which days qualify, and the crisis check, are decided on your device first.</li>
+      <li>The app sends that scene, an anonymous app user ID and today's date to <strong>Ruhum's server</strong> (hosted by Vercel Inc., United States). The server asks RevenueCat whether that ID has Premium and counts one picture per day using a one-way hash of the ID (kept by Upstash, Inc., United States, for two days).</li>
+      <li>The server sends the scene and the character picture to <strong>OpenAI (United States)</strong>, which draws the picture and sends it back. The picture is saved <strong>only on your device</strong>.</li>
+    </ol>
+    <p>Ruhum's server does not store or log the scene, your photo, the picture or your ID. OpenAI acts as our service provider; under its API terms it does not use this data to train its models, and may keep it for up to 30 days to monitor abuse (<a href="https://openai.com/policies/privacy-policy">OpenAI privacy policy</a>). Your raw check-ins and notes are never sent to the server or to OpenAI; only the short scene is.</p>
+    <p><strong>Your own photo (optional).</strong> Instead of Ruhum's character or one of the built-in avatars, you can choose a photo of yourself so that the panel draws you. This needs its own, separate consent on the character screen. The photo is resized and kept only on your device, and is sent to OpenAI through our server with each panel you draw, only to draw you. Ruhum does not analyse it for facial features or create any face template. Choose only a photo of yourself. You can delete the photo at any time, which also withdraws that consent.</p>
+
     <h2 id="4">4. Subscriptions, sign-in, payments and app updates</h2>
     <ul>
       <li><strong>Apple</strong> processes all payments. We never see your card details.</li>
-      <li><strong>RevenueCat</strong> manages subscription status using an anonymous app user ID. No health data is shared with RevenueCat. <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a></li>
+      <li><strong>RevenueCat</strong> manages subscription status using an anonymous app user ID. No health data is shared with RevenueCat. For the daily panel, our server checks with RevenueCat whether your anonymous ID has Premium. <a href="https://www.revenuecat.com/privacy">RevenueCat privacy policy</a></li>
       <li><strong>Sign in with Apple</strong> is optional. Ruhum works without an account.</li>
       <li><strong>Expo (650 Industries, Inc., United States)</strong> delivers small app updates, such as bug fixes, straight to the app. When the app checks for an update, Expo's servers receive your IP address and technical details such as the app version and platform. No journal data, notes, messages or identifiers are sent. <a href="https://expo.dev/privacy">Expo privacy policy</a></li>
     </ul>
@@ -99,9 +112,9 @@
 
     <h2 id="6">6. Your rights and choices</h2>
     <ul>
-      <li><strong>Withdraw consent:</strong> Settings → Privacy → turn off <em>AI features</em> (stops all AI sending) or <em>Share notes with AI</em>. Withdrawing is as easy as giving consent and does not affect the rest of the app.</li>
+      <li><strong>Withdraw consent:</strong> Settings → Privacy → turn off <em>AI features</em> (stops all AI sending), <em>Share notes with AI</em> or <em>Draw my daily panel</em>; delete your own photo on the panel character screen. Withdrawing is as easy as giving consent and does not affect the rest of the app.</li>
       <li><strong>Access and portability:</strong> everything is visible in the app; Settings → Backup exports a full JSON copy; Premium can also export CSV/PDF.</li>
-      <li><strong>Deletion:</strong> Settings → Delete All My Data, or Delete Account if you signed in. Premium users can wipe the AI memory with <em>Forget me</em>.</li>
+      <li><strong>Deletion:</strong> Settings → Delete All My Data, or Delete Account if you signed in (this also deletes your panel pictures and photo). Single panel pictures can be deleted in the panel gallery. Premium users can wipe the AI memory with <em>Forget me</em>.</li>
       <li><strong>Questions or requests:</strong> email <a href="mailto:info@ruhum.app">info@ruhum.app</a>. Because we hold no copy of your data, most requests are answered by explaining the in-app controls; we respond within the time the applicable law requires (at the latest 30 days under KVKK and 45 days under Washington law).</li>
     </ul>
 
@@ -114,14 +127,15 @@
     <ul>
       <li><strong>Cihazında kalan veriler</strong> (check-in'ler, notlar, sohbet geçmişi, tercihler): günlük tutma, grafik ve öneri özelliklerini sunmak için. Bu veriler bize iletilmez.</li>
       <li><strong>Sağlıkla ilgili özel nitelikli veriler</strong> (ruh hali, enerji, aktiviteler, sohbet mesajları; ayrıca izin verirsen not metinleri; Premium'da görünen adın): yalnızca yapay zekâ sohbeti, haftalık AI raporu ve AI hafızası özelliklerini sunmak amacıyla.</li>
+      <li><strong>Günlük resim (Premium, isteğe bağlı)</strong>: gününden yapay zekânın yazdığı isimsiz kısa bir sahne, anonim kullanıcı kimliği ve tarih; yalnızca resmini çizmek için. Kendi fotoğrafını seçersen yüz fotoğrafın da her çizimde gönderilir.</li>
       <li><strong>Abonelik bilgisi</strong> (anonim kullanıcı kimliği, abonelik durumu): Premium aboneliğin yönetilmesi için.</li>
     </ul>
     <h3>Hukuki sebep ve toplama yöntemi</h3>
-    <p>Veriler, uygulamaya senin girmenle elektronik ortamda toplanır. Sağlıkla ilgili verilerin yapay zekâ sağlayıcısına gönderilmesi KVKK m.6 uyarınca <strong>açık rızana</strong> dayanır; bu rıza uygulamada ayrı ve önceden işaretlenmemiş kutucuklarla alınır, 18 yaşından büyük olduğunu teyit etmeni gerektirir ve istediğin zaman Ayarlar → Gizlilik bölümünden geri alınabilir. Abonelik bilgileri, abonelik sözleşmesinin kurulması ve ifası (KVKK m.5/2-c) sebebiyle işlenir.</p>
+    <p>Veriler, uygulamaya senin girmenle elektronik ortamda toplanır. Sağlıkla ilgili verilerin yapay zekâ sağlayıcısına gönderilmesi KVKK m.6 uyarınca <strong>açık rızana</strong> dayanır; bu rıza uygulamada ayrı ve önceden işaretlenmemiş kutucuklarla alınır, 18 yaşından büyük olduğunu teyit etmeni gerektirir ve istediğin zaman Ayarlar → Gizlilik bölümünden geri alınabilir. Günlük resim için sahnenin gönderilmesi ve, seçersen, fotoğrafının gönderilmesi ayrı ayrı alınan açık rızalarına dayanır. Abonelik bilgileri, abonelik sözleşmesinin kurulması ve ifası (KVKK m.5/2-c) sebebiyle işlenir.</p>
     <h3>Aktarım</h3>
-    <p>Açık rıza vermen hâlinde yukarıdaki sağlıkla ilgili veriler, yapay zekâ cevabının üretilmesi amacıyla doğrudan cihazından <strong>Anthropic, PBC'ye (Amerika Birleşik Devletleri)</strong> aktarılır; bu, yurt dışına aktarımdır. Abonelik durumu RevenueCat, Inc. (ABD) ve Apple aracılığıyla işlenir. Verilerin satılmaz ve reklam amacıyla paylaşılmaz. İntihar veya kendine zarar verme düşüncesini akla getiren mesaj ve notlar hiçbir yere gönderilmez.</p>
+    <p>Açık rıza vermen hâlinde yukarıdaki sağlıkla ilgili veriler, yapay zekâ cevabının üretilmesi amacıyla doğrudan cihazından <strong>Anthropic, PBC'ye (Amerika Birleşik Devletleri)</strong> aktarılır; bu, yurt dışına aktarımdır. Günlük resmi kullanırsan sahne ve, seçtiysen, fotoğrafın Ruhum'un sunucusu (Vercel Inc., ABD) üzerinden resmi çizmesi için <strong>OpenAI'ye (ABD)</strong> aktarılır; sunucumuz bunları saklamaz, günlük sayaç için kimliğinin tek yönlü özeti iki gün boyunca Upstash, Inc.'de (ABD) tutulur. Abonelik durumu RevenueCat, Inc. (ABD) ve Apple aracılığıyla işlenir. Verilerin satılmaz ve reklam amacıyla paylaşılmaz. İntihar veya kendine zarar verme düşüncesini akla getiren mesaj ve notlar hiçbir yere gönderilmez.</p>
     <h3>Saklama</h3>
-    <p>Veriler, sen silene kadar yalnızca cihazında saklanır. Anthropic'e iletilen veriler, Anthropic'in kendi koşullarındaki süreler boyunca orada tutulabilir.</p>
+    <p>Veriler, sen silene kadar yalnızca cihazında saklanır. Anthropic'e iletilen veriler, Anthropic'in kendi koşullarındaki süreler boyunca orada tutulabilir. OpenAI, günlük resim için iletilen verileri kötüye kullanımı izlemek amacıyla en fazla 30 gün tutabilir ve model eğitiminde kullanmaz. Çizilen resimler ve fotoğrafın yalnızca cihazında saklanır.</p>
     <h3>KVKK m.11 kapsamındaki hakların</h3>
     <p>Kişisel verilerinin işlenip işlenmediğini öğrenme, işlenmişse buna ilişkin bilgi talep etme, işlenme amacını ve amacına uygun kullanılıp kullanılmadığını öğrenme, yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme, eksik veya yanlış işlenmişse düzeltilmesini, KVKK m.7 çerçevesinde silinmesini veya yok edilmesini ve bu işlemlerin aktarılan üçüncü kişilere bildirilmesini isteme, münhasıran otomatik sistemlerle analiz edilmesi nedeniyle aleyhine bir sonuç çıkmasına itiraz etme ve kanuna aykırı işleme sebebiyle zarara uğraman hâlinde zararın giderilmesini talep etme haklarına sahipsin.</p>
     <p>Başvurularını <a href="mailto:info@ruhum.app">info@ruhum.app</a> adresine iletebilirsin; talebin en geç otuz gün içinde ücretsiz olarak sonuçlandırılır. Rızanı geri alma ve verilerini silme işlemlerini başvuru yapmadan doğrudan uygulamadan da yapabilirsin.</p>
@@ -134,15 +148,15 @@
     <p>Ruhum is for adults aged <strong>18 or older</strong> and is rated 18+ on the App Store. You must also confirm you are 18 or older before turning on the AI features. Ruhum is not directed to children, and we do not knowingly collect data from anyone under 18; if you believe a minor is using the app, contact <a href="mailto:info@ruhum.app">info@ruhum.app</a>.</p>
 
     <h2 id="10">10. Security and breach notification</h2>
-    <p>Data is kept in on-device storage protected by your device's own encryption and passcode. Communication with the AI provider uses HTTPS/TLS. Because there is no Ruhum server, there is no central database to breach. If we learn of a breach affecting your health data, for example at a service provider, we will notify affected users and regulators as required by law, including the US Federal Trade Commission's Health Breach Notification Rule and, for users in Turkey, the KVKK Board.</p>
+    <p>Data is kept in on-device storage protected by your device's own encryption and passcode. Communication with the AI provider uses HTTPS/TLS. Ruhum's only server (for the daily panel) stores no user data, so there is no central database of your journal to breach. From version 1.1.0 you can also lock the app with Face ID or your passcode in Settings → Privacy. If we learn of a breach affecting your health data, for example at a service provider, we will notify affected users and regulators as required by law, including the US Federal Trade Commission's Health Breach Notification Rule and, for users in Turkey, the KVKK Board.</p>
 
     <h2 id="11">11. Safety and crisis support</h2>
     <p>Ruhum is a self-help wellness tool. It is <strong>not a medical device, not therapy and not a substitute for professional care</strong>, and the coach is an AI, not a person. If you are thinking about ending your life or hurting yourself, contact emergency services or a crisis line now (Türkiye 112, US and Canada 988, UK and Ireland 116 123, other countries: <a href="https://findahelpline.com">findahelpline.com</a>). Our crisis protocol is published at <a href="https://ruhum.app/#safety-protocol">ruhum.app</a>.</p>
 
     <h2 id="12">12. Changes and contact</h2>
-    <p>We will update this page, and its date, before any change takes effect. If a change affects what is sent to the AI provider, the app will ask for your consent again. Questions: <a href="mailto:info@ruhum.app">info@ruhum.app</a>.</p>
+    <p>We will update this page, and its date, before any change takes effect. If a change affects what is sent to an AI provider, the app will ask for your consent again (as it did in version 1.1.0 for the daily panel). Questions: <a href="mailto:info@ruhum.app">info@ruhum.app</a>.</p>
 
-    <p class="updated">Last updated: November 12, 2026</p>
+    <p class="updated">Last updated: December 1, 2026</p>
   </div>
 </body>
 </html>
